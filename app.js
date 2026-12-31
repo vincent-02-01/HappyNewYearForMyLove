@@ -100,18 +100,24 @@ function paint(time) {
     const age = (time / 4000 + i * 0.29) % 1;
     const x = width * [0.13,0.87,0.21,0.83][i];
     const y = height * [0.22,0.35,0.74,0.77][i];
-    const radius = Math.min(width * 0.18, 140) * (1 - (1-age)**3);
-    ctx.strokeStyle = ['#ffc281','#ffa5a3','#f7cf99','#ffbc89'][i];
-    ctx.globalAlpha = (1 - age)**1.6;
+    const radius = Math.min(width * 0.26, 185) * (1 - (1-age)**3);
+    ctx.strokeStyle = ['#ffda94','#ffb6b7','#fff0b5','#ffc99e'][i];
+    ctx.lineCap = 'round';
     ctx.beginPath();
     for (let ray = 0; ray < 57; ray++) {
       const angle = ray * 2.4 + i;
       const r = radius * (0.58 + 0.42 * Math.abs(Math.sin(ray * 71)));
       const dx = Math.cos(angle) * r, dy = Math.sin(angle) * r;
       const drop = age * age * 32;
-      ctx.moveTo(x + dx * 0.79, y + dy * 0.79 + drop * 0.75);
+      ctx.moveTo(x + dx * 0.67, y + dy * 0.67 + drop * 0.6);
       ctx.lineTo(x + dx, y + dy + drop);
     }
+    const brightness = (1 - age)**0.85;
+    ctx.globalAlpha = brightness * 0.25;
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+    ctx.globalAlpha = brightness;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
   }
   if (!motion.matches) frame = requestAnimationFrame(paint);

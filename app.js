@@ -24,6 +24,7 @@ function render(index) {
   const line = document.createElement(message.startsWith('**') ? 'strong' : 'span');
   line.textContent = message.replaceAll('**', '');
   copy.replaceChildren(line);
+  copy.scrollTop = 0;
   duration = Math.max(6500, message.split(/\s+/).length * 340);
   byId('count').textContent = (page + 1) + ' / ' + pages.length;
   const finished = page === pages.length - 1;
@@ -69,7 +70,9 @@ setInterval(() => {
   if (page >= 0 && page < pages.length - 1 && !paused && !document.hidden) {
     elapsed += now - lastTick;
     byId('progress').style.transform = 'scaleX(' + Math.min(1, elapsed / duration) + ')';
-    if (elapsed >= duration) render(page + 1);
+    const atEnd = copy.scrollTop + copy.clientHeight >= copy.scrollHeight - 2;
+    if (elapsed >= duration && atEnd) render(page + 1);
+    else if (!atEnd) elapsed = Math.min(elapsed, duration - 3000);
   }
   lastTick = now;
 }, 100);
